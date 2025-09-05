@@ -8,6 +8,22 @@ module.exports = {
     path: path.resolve(__dirname, "dist"),
     clean: true, // nettoie dist à chaque build
   },
+  module: {
+    rules: [
+      {
+        test: /\.(png|jpe?g|gif)$/i,
+        type: "asset/resource", // gère les images
+      },
+      {
+        test: /\.json$/,
+        type: "json", // gère les maps .json de Tiled
+      },
+      {
+        test: /\.js$/,
+        exclude: /node_modules/,
+      }
+    ],
+  },
   devServer: {
     static: "./dist", // dossier à servir
     open: true,       // ouvre le navigateur auto
