@@ -330,48 +330,26 @@
          "name":"startingBlock",
          "objects":[
                 {
-                 "height":58.6666666666666,
-                 "id":35,
+                 "height":70.5301159034773,
+                 "id":42,
                  "name":"starting",
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":57.3333333333334,
-                 "x":1002.66666666667,
-                 "y":896
+                 "width":92.4187725633383,
+                 "x":1166764.82183799,
+                 "y":1968.24447400098
                 }, 
                 {
                  "height":0,
-                 "id":36,
+                 "id":43,
                  "name":"",
                  "rotation":0,
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":1038.66666666667,
-                 "y":890.666666666667
-                }, 
-                {
-                 "height":0,
-                 "id":37,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1038.66666666667,
-                 "y":718551.133333333
-                }, 
-                {
-                 "height":0,
-                 "id":40,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":167272.093333333,
-                 "y":495809.633333333
+                 "x":1167202.59497118,
+                 "y":1207.00563683586
                 }],
          "offsetx":142.666666666667,
          "offsety":1.33333333333326,
@@ -384,7 +362,7 @@
          "y":0
         }],
  "nextlayerid":7,
- "nextobjectid":41,
+ "nextobjectid":44,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
