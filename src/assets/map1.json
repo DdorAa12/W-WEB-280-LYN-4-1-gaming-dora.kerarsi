@@ -393,7 +393,7 @@
         {
          "columns":12,
          "firstgid":1,
-         "image":"textures_02_08_25.png",
+         "image":"map\/textures_02_08_25.png",
          "imageheight":416,
          "imagewidth":384,
          "margin":0,
@@ -520,7 +520,7 @@
         {
          "columns":5,
          "firstgid":189,
-         "image":"interiors.png",
+         "image":"map\/interiors.png",
          "imageheight":80,
          "imagewidth":160,
          "margin":0,
@@ -533,7 +533,7 @@
         {
          "columns":9,
          "firstgid":199,
-         "image":"TopDownHouse_DoorsAndWindows.png",
+         "image":"map\/TopDownHouse_DoorsAndWindows.png",
          "imageheight":160,
          "imagewidth":288,
          "margin":0,
@@ -589,7 +589,7 @@
         {
          "columns":9,
          "firstgid":244,
-         "image":"TopDownHouse_FloorsAndWalls.png",
+         "image":"map\/TopDownHouse_FloorsAndWalls.png",
          "imageheight":144,
          "imagewidth":288,
          "margin":0,
@@ -602,7 +602,7 @@
         {
          "columns":60,
          "firstgid":280,
-         "image":"ladder.png",
+         "image":"map\/ladder.png",
          "imageheight":1920,
          "imagewidth":1920,
          "margin":0,
