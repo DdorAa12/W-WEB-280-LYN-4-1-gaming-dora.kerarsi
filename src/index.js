@@ -23,10 +23,9 @@ function preload() {
   const context = require.context("./assets", false, /\.(png|jpe?g|gif)$/);
 
   context.keys().forEach((key) => {
-    const fileName = key.replace("./", "");     // ex: "interiors.png"
-    const assetKey = fileName.split(".")[0]; 
-    console.log(context(key))   // ex: "interiors"
-    this.load.image(assetKey, context(key));    // context(key) = chemin Webpack
+    const fileName = key.replace("./", ""); // ex: "interiors.png"
+    const assetKey = fileName.split(".")[0]; // ex: "interiors"
+    this.load.image(assetKey, context(key)); // context(key) = chemin Webpack
   });
 }
 
@@ -34,20 +33,25 @@ function create() {
   const map = this.make.tilemap({ key: "map1" });
 
   // Associer automatiquement tous les tilesets définis dans le JSON
-  const tilesets = map.tilesets.map(ts =>
-    map.addTilesetImage(ts.name, ts.name) // ex: "interiors"
+  const tilesets = map.tilesets.map((ts) =>
+    map.addTilesetImage(ts.name, ts.name)
   );
 
-  // Créer automatiquement tous les layers de type "tilelayer"
-  map.layers.forEach(layerData => {
+  // --- Autoloader des layers ---
+  mapJson.layers.forEach((layerData) => {
     if (layerData.type === "tilelayer") {
-      map.createLayer(layerData.name, tilesets, 0, 0);
+      const layer = map.createLayer(layerData.name, tilesets, 0, 0);
       console.log("✅ Layer créé:", layerData.name);
     }
+    if (layerData.type === "objectgroup") {
+      console.log("📦 Object Layer détecté:", layerData.name, layerData.objects);
+    }
   });
+
+  this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 
   // Ajuster la caméra à la taille de la map
   this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
 
-  console.log("Tilesets chargés:", map.tilesets.map(t => t.name));
+  console.log("Tilesets chargés:", map.tilesets.map((t) => t.name));
 }
