@@ -1,0 +1,58 @@
+import Phaser from "phaser";
+
+import mapJson from "../assets/map/map1.json";
+
+import player_static from "../assets/bob_static.png";
+import player_left1 from "../assets/left_0_v2.png";
+import player_left2 from "../assets/left_1_v2.png";
+import player_right1 from "../assets/right_0_v2.png";
+import player_right2 from "../assets/right_1_v2.png";
+
+import guardImg from "../assets/guard.png";
+
+/*
+import cameraImg from "../assets/camera.png";
+import coinImg from "../assets/coin.png";
+import tilesImg from "../assets/tiles.png";
+import buttonImg from "../assets/button.png";
+*/
+
+export default class GameScene extends Phaser.Scene {
+    constructor() {
+        super("BootScene");
+    }
+
+    preload() {
+        this.load.tilemapTiledJSON("map1", mapJson);
+
+        const context = require.context("../assets/map", false, /\.(png|PNG|jpe?g|gif)$/);
+
+        context.keys().forEach((key) => {
+            const fileName = key.replace("./", ""); // ex: "interiors.png"
+            const assetKey = fileName.split(".")[0]; // ex: "interiors"
+
+            console.log(assetKey, context(key));
+
+            this.load.image(assetKey, context(key)); // context(key) = chemin Webpack
+        });
+
+        this.load.image("player_static", player_static);
+        this.load.image("player_left1", player_left1);
+        this.load.image("player_left2", player_left2);
+        this.load.image("player_right1", player_right1);
+        this.load.image("player_right2", player_right2);
+
+        this.load.image("guard", guardImg);
+        this.load.image("camera", player_static);
+        this.load.image("coin", player_static);
+        this.load.image("tiles", player_static);
+        this.load.image("button", player_static);
+
+        // UI
+        this.load.image("button", "/assets/button.png");
+    }
+
+    create() {
+        this.scene.start("MenuScene");
+    }
+}
