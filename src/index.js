@@ -6,7 +6,6 @@ const config = {
   type: Phaser.AUTO,
   width: window.innerWidth,
   height: window.innerHeight,
-  backgroundColor: "#1d1d1d",
   scene: {
     preload,
     create,
