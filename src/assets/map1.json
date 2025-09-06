@@ -39,7 +39,7 @@
         {
          "columns":2,
          "firstgid":157,
-         "image":"..\/..\/..\/..\/..\/Downloads\/SAMPLE\/BRICK_1A.PNG",
+         "image":"./BRICK_1A.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -52,7 +52,7 @@
         {
          "columns":2,
          "firstgid":161,
-         "image":"..\/..\/..\/..\/..\/Downloads\/SAMPLE\/TILE_2C.PNG",
+         "image":"TILE_2C.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -65,7 +65,7 @@
         {
          "columns":2,
          "firstgid":165,
-         "image":"..\/..\/..\/..\/..\/Downloads\/SAMPLE\/BRICK_3B.PNG",
+         "image": "BRICK_3B.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -78,7 +78,7 @@
         {
          "columns":2,
          "firstgid":169,
-         "image":"..\/..\/..\/..\/..\/Downloads\/SAMPLE\/BRICK_3D.PNG",
+         "image":"Downloads\/SAMPLE\/BRICK_3D.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -91,7 +91,7 @@
         {
          "columns":2,
          "firstgid":173,
-         "image":"..\/..\/..\/..\/..\/Downloads\/SAMPLE\/BRICK_6D.PNG",
+         "image":"SAMPLE\/BRICK_6D.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -104,7 +104,7 @@
         {
          "columns":2,
          "firstgid":177,
-         "image":"..\/..\/..\/..\/..\/Downloads\/SAMPLE\/WOOD_1C.PNG",
+         "image":"WOOD_1C.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -117,7 +117,7 @@
         {
          "columns":2,
          "firstgid":181,
-         "image":"..\/..\/..\/..\/..\/Downloads\/SAMPLE\/PAPER_1F.PNG",
+         "image":"PAPER_1F.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -130,7 +130,7 @@
         {
          "columns":2,
          "firstgid":185,
-         "image":"..\/..\/..\/..\/..\/Downloads\/SAMPLE\/PAPER_1E.PNG",
+         "image":"PAPER_1E.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
