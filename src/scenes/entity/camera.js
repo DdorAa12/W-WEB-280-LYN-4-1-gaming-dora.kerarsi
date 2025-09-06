@@ -16,6 +16,7 @@ export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
         scene.add.existing(this);
         scene.physics.add.existing(this);
         this.setImmovable(true);
+        this.setScale(1.5);
 
         this.direction = 1; // 1 = regarde à droite, -1 = regarde à gauche
         this.switchTime = switchTime;
@@ -37,6 +38,12 @@ export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
         if (this.timer >= this.switchTime) {
             this.direction *= -1;
             this.timer = 0;
+            
+            if (this.direction === 1) {
+                this.setTexture("camera_right");
+            } else {
+                this.setTexture("camera_left");
+            }
         }
 
         // Détection joueur
@@ -54,12 +61,24 @@ export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
         ) {
             this.playerInVision = true;
             this.playerTimer += delta / 1000;
+            
+            if (this.direction === 1) {
+                this.setTexture("camera_right_red");
+            } else {
+                this.setTexture("camera_left_red");
+            }
 
             if (this.playerTimer >= 4 && !this.scene.hasGameOver) {
                 this.scene.hasGameOver = true;
                 this.scene.gameOver();
             }
         } else {
+            if (this.direction === 1) {
+                this.setTexture("camera_right");
+            } else {
+                this.setTexture("camera_left");
+            }
+
             this.playerInVision = false;
             this.playerTimer = 0;
         }
@@ -68,6 +87,8 @@ export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
     }
 
     drawDebug() {
+        if (!this.scene.physics.world.drawDebug) return
+
         this.graphics.clear();
         const color = this.playerInVision ? 0xff0000 : 0x00ff00;
         this.graphics.fillStyle(color, 0.3);

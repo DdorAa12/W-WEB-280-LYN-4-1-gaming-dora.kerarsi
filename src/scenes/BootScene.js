@@ -9,6 +9,10 @@ import player_right1 from "../assets/right_0_v2.png";
 import player_right2 from "../assets/right_1_v2.png";
 
 import guardImg from "../assets/guard.png";
+import cameraLeft from "../assets/camera_left.png";
+import cameraLeftRed from "../assets/camera_left_red.png";
+import cameraRight from "../assets/camera_right.png";
+import cameraRightRed from "../assets/camera_right_red.png";
 
 /*
 import cameraImg from "../assets/camera.png";
@@ -43,7 +47,12 @@ export default class GameScene extends Phaser.Scene {
         this.load.image("player_right2", player_right2);
 
         this.load.image("guard", guardImg);
-        this.load.image("camera", player_static);
+
+        this.load.image("camera_left", cameraLeft);
+        this.load.image("camera_right", cameraRight);
+        this.load.image("camera_left_red", cameraLeftRed);
+        this.load.image("camera_right_red", cameraRightRed);
+
         this.load.image("coin", player_static);
         this.load.image("tiles", player_static);
         this.load.image("button", player_static);
