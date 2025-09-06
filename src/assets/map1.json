@@ -39,7 +39,7 @@
         {
          "columns":2,
          "firstgid":157,
-         "image":"./BRICK_1A.PNG",
+         "image":"BRICK_1A.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -78,7 +78,7 @@
         {
          "columns":2,
          "firstgid":169,
-         "image":"Downloads\/SAMPLE\/BRICK_3D.PNG",
+         "image":"BRICK_3D.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -91,7 +91,7 @@
         {
          "columns":2,
          "firstgid":173,
-         "image":"SAMPLE\/BRICK_6D.PNG",
+         "image":"BRICK_6D.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
