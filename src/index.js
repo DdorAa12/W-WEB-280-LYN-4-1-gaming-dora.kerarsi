@@ -13,6 +13,7 @@ import brick6d from "./assets/BRICK_6D.PNG";
 import wood1c from "./assets/WOOD_1C.PNG";
 import paper1f from "./assets/PAPER_1F.PNG";
 import paper1e from "./assets/PAPER_1E.PNG";
+import  
 
 const config = {
   type: Phaser.AUTO,
