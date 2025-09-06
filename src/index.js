@@ -43,9 +43,6 @@ function create() {
       const layer = map.createLayer(layerData.name, tilesets, 0, 0);
       console.log("✅ Layer créé:", layerData.name);
     }
-    if (layerData.type === "objectgroup") {
-      console.log("📦 Object Layer détecté:", layerData.name, layerData.objects);
-    }
   });
 
   this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
