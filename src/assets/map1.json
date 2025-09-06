@@ -1,4 +1,12 @@
 { "compressionlevel":-1,
+ "editorsettings":
+    {
+     "export":
+        {
+         "format":"json",
+         "target":"map\/map1.json"
+        }
+    },
  "height":30,
  "infinite":false,
  "layers":[
@@ -7,226 +15,6 @@
          "id":3,
          "name":"stairs_2",
          "objects":[
-                {
-                 "height":32,
-                 "id":1,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":13.3333333333333,
-                 "x":108,
-                 "y":441.333333333333
-                }, 
-                {
-                 "height":10.6666666666667,
-                 "id":2,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":17.3333333333333,
-                 "x":92,
-                 "y":425.333333333333
-                }, 
-                {
-                 "height":10.6666666666667,
-                 "id":4,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":5.33333333333333,
-                 "x":105.333333333333,
-                 "y":426.666666666667
-                }, 
-                {
-                 "height":48,
-                 "id":5,
-                 "name":"",
-                 "properties":[
-                        {
-                         "name":"exit",
-                         "type":"int",
-                         "value":2
-                        }, 
-                        {
-                         "name":"id",
-                         "type":"int",
-                         "value":1
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":29.3333333333333,
-                 "x":97.3333333333333,
-                 "y":429.333333333333
-                }, 
-                {
-                 "height":0,
-                 "id":6,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":128,
-                 "y":453.333333333333
-                }, 
-                {
-                 "height":0,
-                 "id":7,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":120,
-                 "y":460
-                }, 
-                {
-                 "height":20,
-                 "id":8,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":1.33333333333333,
-                 "x":105.333333333333,
-                 "y":442.666666666667
-                }, 
-                {
-                 "height":32,
-                 "id":9,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":14.6666666666667,
-                 "x":101.333333333333,
-                 "y":438.666666666667
-                }, 
-                {
-                 "height":44,
-                 "id":10,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":28,
-                 "x":100,
-                 "y":430.666666666667
-                }, 
-                {
-                 "height":32,
-                 "id":11,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":9.33333333333333,
-                 "x":96,
-                 "y":446.666666666667
-                }, 
-                {
-                 "height":0,
-                 "id":12,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":102.666666666667,
-                 "y":430.666666666667
-                }, 
-                {
-                 "height":0,
-                 "id":13,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":17.3333333333333,
-                 "x":102.666666666667,
-                 "y":430.666666666667
-                }, 
-                {
-                 "height":1.33333333333331,
-                 "id":14,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":33.3333333333333,
-                 "x":93.3333333333333,
-                 "y":433.333333333333
-                }, 
-                {
-                 "height":53.3333333333333,
-                 "id":15,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":36,
-                 "x":90.6666666666667,
-                 "y":424
-                }, 
-                {
-                 "height":0,
-                 "id":16,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":117.333333333333,
-                 "y":444
-                }, 
-                {
-                 "height":46.6666666666667,
-                 "id":17,
-                 "name":"stairs1",
-                 "properties":[
-                        {
-                         "name":"exit",
-                         "type":"int",
-                         "value":2
-                        }, 
-                        {
-                         "name":"id",
-                         "type":"int",
-                         "value":1
-                        }],
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":29.3333333333333,
-                 "x":97.3333333333333,
-                 "y":429.333333333333
-                }, 
-                {
-                 "height":50.6666666666667,
-                 "id":18,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":50.6666666666667,
-                 "x":262.666666666667,
-                 "y":169.333333333333
-                }, 
-                {
-                 "height":1.33333333333334,
-                 "id":19,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":297.333333333333,
-                 "y":193.333333333333
-                }, 
                 {
                  "height":53.3333333333333,
                  "id":20,
@@ -243,17 +31,6 @@
                  "width":34.6666666666667,
                  "x":254.666666666667,
                  "y":166.666666666667
-                }, 
-                {
-                 "height":0,
-                 "id":21,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":-130.666666666667,
-                 "y":564
                 }],
          "opacity":1,
          "properties":[
@@ -276,7 +53,29 @@
          "draworder":"topdown",
          "id":4,
          "name":"stairs_1",
-         "objects":[],
+         "objects":[
+                {
+                 "height":47,
+                 "id":47,
+                 "name":"stairs1",
+                 "properties":[
+                        {
+                         "name":"exit",
+                         "type":"int",
+                         "value":2
+                        }, 
+                        {
+                         "name":"id",
+                         "type":"int",
+                         "value":1
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":29,
+                 "x":96,
+                 "y":430
+                }],
          "opacity":1,
          "properties":[
                 {
@@ -330,48 +129,15 @@
          "name":"startingBlock",
          "objects":[
                 {
-                 "height":58.6666666666666,
-                 "id":35,
+                 "height":70.5301159034773,
+                 "id":42,
                  "name":"starting",
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":57.3333333333334,
-                 "x":1002.66666666667,
-                 "y":896
-                }, 
-                {
-                 "height":0,
-                 "id":36,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1038.66666666667,
-                 "y":890.666666666667
-                }, 
-                {
-                 "height":0,
-                 "id":37,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1038.66666666667,
-                 "y":718551.133333333
-                }, 
-                {
-                 "height":0,
-                 "id":40,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":167272.093333333,
-                 "y":495809.633333333
+                 "width":92.4187725633383,
+                 "x":1166764.82183799,
+                 "y":1968.24447400098
                 }],
          "offsetx":142.666666666667,
          "offsety":1.33333333333326,
@@ -384,7 +150,7 @@
          "y":0
         }],
  "nextlayerid":7,
- "nextobjectid":41,
+ "nextobjectid":51,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
