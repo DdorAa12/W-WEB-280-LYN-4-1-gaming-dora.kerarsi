@@ -169,6 +169,11 @@
                          "name":"id",
                          "type":"int",
                          "value":0
+                        }, 
+                        {
+                         "name":"ladder",
+                         "type":"bool",
+                         "value":true
                         }],
                  "rotation":0,
                  "type":"",
@@ -176,17 +181,6 @@
                  "width":64,
                  "x":1208,
                  "y":899
-                }, 
-                {
-                 "height":0,
-                 "id":85,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1640,
-                 "y":432
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -200,15 +194,26 @@
          "name":"startingBlock",
          "objects":[
                 {
-                 "height":67,
-                 "id":81,
+                 "height":65,
+                 "id":87,
                  "name":"starting",
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":62,
-                 "x":329490.558333333,
-                 "y":491065.836666667
+                 "width":40,
+                 "x":278669.728333333,
+                 "y":491955.506666667
+                }, 
+                {
+                 "height":0,
+                 "id":88,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":277986.728333333,
+                 "y":491367.506666667
                 }],
          "offsetx":142.666666666667,
          "offsety":1.33333333333326,
@@ -221,7 +226,7 @@
          "y":0
         }],
  "nextlayerid":9,
- "nextobjectid":86,
+ "nextobjectid":89,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
