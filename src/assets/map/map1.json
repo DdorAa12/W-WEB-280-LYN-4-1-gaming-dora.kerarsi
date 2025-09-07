@@ -159,6 +159,12 @@
                  "height":213,
                  "id":98,
                  "name":"stair0",
+                 "properties":[
+                        {
+                         "name":"ladder",
+                         "type":"bool",
+                         "value":true
+                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
