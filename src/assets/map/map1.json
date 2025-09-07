@@ -165,6 +165,17 @@
                  "width":27,
                  "x":1251,
                  "y":677
+                }, 
+                {
+                 "height":5,
+                 "id":103,
+                 "name":"",
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":39,
+                 "x":1229,
+                 "y":1550
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -199,7 +210,7 @@
          "y":0
         }],
  "nextlayerid":9,
- "nextobjectid":103,
+ "nextobjectid":104,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
