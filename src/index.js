@@ -18,7 +18,7 @@ const config = {
             fps: 60, 
             timeScale: 1, 
             gravity: { y: 0 },
-            debug: false
+            debug: true
         }
     },
     fps: {

@@ -40,9 +40,12 @@ export default class GameScene extends Phaser.Scene {
                 this.ladders.push(rect);
             }
         });
-        const graphics = this.add.graphics();
-        graphics.lineStyle(2, 0xff0000);
-        this.ladders.forEach(rect => graphics.strokeRectShape(rect));
+
+        if (this.physics.world.drawDebug) {
+            const graphics = this.add.graphics();
+            graphics.lineStyle(2, 0xff0000);
+            this.ladders.forEach(rect => graphics.strokeRectShape(rect));
+        }
 
         const startingLayer = this.mapJson.layers.find(l => l.name === "startingBlock");
 
