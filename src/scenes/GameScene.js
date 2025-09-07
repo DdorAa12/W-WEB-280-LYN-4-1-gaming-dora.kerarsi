@@ -33,13 +33,16 @@ export default class GameScene extends Phaser.Scene {
             if (obj.name == 'ladder') {
                 const rect = new Phaser.Geom.Rectangle(
                     obj.x,
-                    obj.y - obj.height, // coordonnée Tiled = bas
+                    obj.y,
                     obj.width,
                     obj.height
                 );
                 this.ladders.push(rect);
             }
         });
+        const graphics = this.add.graphics();
+        graphics.lineStyle(2, 0xff0000);
+        this.ladders.forEach(rect => graphics.strokeRectShape(rect));
 
         const startingLayer = this.mapJson.layers.find(l => l.name === "startingBlock");
 
