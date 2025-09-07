@@ -32,46 +32,54 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         this.y += 15
     }
 
-    // Détecte si on est sur une échelle
+    // Détecte si le joueur est sur une échelle
     checkLadder() {
         const playerRect = this.getBounds();
-
-        console.log(playerRect)
-        
         return this.ladders.find(ladder => Phaser.Geom.Rectangle.Overlaps(playerRect, ladder)) || null;
         console.log(ladder)
     }
 
+    checkLadderInBottom(margin = 5) {
+        const playerRect = this.getBounds();
+
+        const detectionRect = new Phaser.Geom.Rectangle(
+            playerRect.x,
+            playerRect.y + playerRect.height,
+            playerRect.width,
+            margin
+        );
+
+        return this.ladders.find(ladder => Phaser.Geom.Rectangle.Overlaps(detectionRect, ladder)) || null;
+    }
+
+
+    // Gestion de l’échelle
     handleLadder(layers) {
         const ladder = this.checkLadder();
-        const bgLayer = layers["bg"];
+        const ladderBottom = this.checkLadderInBottom();
 
-        // Tile sous le joueur pour savoir s'il y a un sol
+        const bgLayer = layers["bg"];
         const tileBelow = bgLayer.getTileAtWorldXY(this.x, this.y + this.body.height / 2, true);
         const solidBelow = tileBelow && tileBelow.properties.collides;
 
-        console.log(solidBelow, ladder)
-
-        /*
-        console.log(tileBelow, solidBelow)
-
-        // Si on est sur l’échelle et pas de sol dessous
-        if (ladder && !solidBelow) {
-            // Centrer horizontalement
-            this.x = ladder.x + ladder.width / 2;
-
-            // Déplacement vertical
-            if (this.cursors.up.isDown) this.setVelocityY(-150);
-            else if (this.cursors.down.isDown) this.setVelocityY(150);
-            else this.setVelocityY(0);
-
-            this.anims.play("idle", true);
-            return true; // on bloque gauche/droite
+        if (ladderBottom) {
+            if (this.cursors.down.isDown) this.setVelocityY(150);
         }
 
-        // Si sol en dessous ou échelle non détectée
-        return false; // gauche/droite débloqué
-        */
+        if (solidBelow && ladder) {
+            if (this.cursors.up.isDown) this.setVelocityY(-150);
+        }
+
+        if (!solidBelow && ladder) {
+            this.x = ladder.x + ladder.width / 2;
+
+            if (this.cursors.up.isDown) this.setVelocityY(-150);
+            else if (this.cursors.down.isDown) this.setVelocityY(150);
+
+            return true
+        }
+
+        return false; // Déplacement horizontal normal
     }
 
     update(layers) {
@@ -79,25 +87,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
         const onLadder = this.handleLadder(layers);
 
-        if (this.cursors.left.isDown) {
-            this.setVelocityX(-150);
-            this.anims.play("walk_left", true);
-        }
-        if (this.cursors.right.isDown) {
-            this.setVelocityX(150);
-            this.anims.play("walk_right", true);
-        }
-
-        /*
-        if (this.cursors.up.isDown) this.setVelocityY(-150);
-        else if (this.cursors.down.isDown) this.setVelocityY(150);
-        */
-
-        /*
-        // Gestion échelle
-        const onLadder = this.handleLadder(layers);
-
-        // Déplacement horizontal seulement si pas sur l'échelle
+        // Déplacement horizontal uniquement si pas sur échelle
         if (!onLadder) {
             if (this.cursors.left.isDown) {
                 this.setVelocityX(-150);
@@ -108,12 +98,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
             } else {
                 this.anims.play("idle", true);
             }
-
-            // Descente si on est en haut d'une échelle
-            if (this.cursors.down.isDown) {
-                this.setVelocityY(150);
-            }
         }
-        */
     }
+
 }
