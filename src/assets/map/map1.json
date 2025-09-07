@@ -138,6 +138,33 @@
                  "width":58,
                  "x":1219,
                  "y":737
+                }, 
+                {
+                 "height":59,
+                 "id":102,
+                 "name":"stair1",
+                 "properties":[
+                        {
+                         "name":"enter",
+                         "type":"int",
+                         "value":1
+                        }, 
+                        {
+                         "name":"exit",
+                         "type":"int",
+                         "value":0
+                        }, 
+                        {
+                         "name":"id",
+                         "type":"int",
+                         "value":1
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":27,
+                 "x":1251,
+                 "y":677
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -172,7 +199,7 @@
          "y":0
         }],
  "nextlayerid":9,
- "nextobjectid":101,
+ "nextobjectid":103,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
