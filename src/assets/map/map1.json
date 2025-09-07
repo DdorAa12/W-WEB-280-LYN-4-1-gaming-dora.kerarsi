@@ -158,7 +158,7 @@
                 {
                  "height":213,
                  "id":98,
-                 "name":"stair0",
+                 "name":"ladder",
                  "properties":[
                         {
                          "name":"ladder",
@@ -204,28 +204,6 @@
                  "width":40,
                  "x":278669.728333333,
                  "y":491955.506666667
-                }, 
-                {
-                 "height":0,
-                 "id":92,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":170027.213333333,
-                 "y":485192.816666667
-                }, 
-                {
-                 "height":0,
-                 "id":93,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":456061.463333333,
-                 "y":485828.816666667
                 }],
          "offsetx":142.666666666667,
          "offsety":1.33333333333326,
