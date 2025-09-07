@@ -1,0 +1,363 @@
+{
+  "compressionlevel": -1,
+  "editorsettings": {
+    "export": {
+      "format": "json",
+      "target": "map2.json"
+    }
+  },
+  "height": 30,
+  "infinite": false,
+  "layers": [],
+  "nextlayerid": 1,
+  "nextobjectid": 1,
+  "orientation": "orthogonal",
+  "renderorder": "right-down",
+  "tiledversion": "1.11.2",
+  "tileheight": 32,
+  "tilesets": [
+    {
+      "columns": 12,
+      "firstgid": 1,
+      "image": "textures_02_08_25.png",
+      "imageheight": 416,
+      "imagewidth": 384,
+      "margin": 0,
+      "name": "textures_02_08_25",
+      "spacing": 0,
+      "tilecount": 156,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 157,
+      "image": "BRICK_1A.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "BRICK_1A",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tiles": [
+        {
+          "id": 0,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 161,
+      "image": "TILE_2C.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "TILE_2C",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 165,
+      "image": "BRICK_3B.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "BRICK_3B",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 169,
+      "image": "BRICK_3D.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "BRICK_3D",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 173,
+      "image": "BRICK_6D.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "BRICK_6D",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 177,
+      "image": "WOOD_1C.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "WOOD_1C",
+      "properties": [
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": false
+        }
+      ],
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tiles": [
+        {
+          "id": 0,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 181,
+      "image": "PAPER_1F.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "PAPER_1F",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 185,
+      "image": "PAPER_1E.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "PAPER_1E",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 5,
+      "firstgid": 189,
+      "image": "interiors.png",
+      "imageheight": 80,
+      "imagewidth": 160,
+      "margin": 0,
+      "name": "interiors",
+      "spacing": 0,
+      "tilecount": 10,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 9,
+      "firstgid": 199,
+      "image": "TopDownHouse_DoorsAndWindows.png",
+      "imageheight": 160,
+      "imagewidth": 288,
+      "margin": 0,
+      "name": "TopDownHouse_DoorsAndWindows",
+      "spacing": 0,
+      "tilecount": 45,
+      "tileheight": 32,
+      "tiles": [
+        {
+          "id": 9,
+          "properties": [
+            {
+              "name": "exit",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "id",
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "properties": [
+            {
+              "name": "exit",
+              "type": "int",
+              "value": 2
+            },
+            {
+              "name": "id",
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "tilewidth": 32
+    },
+    {
+      "columns": 9,
+      "firstgid": 244,
+      "image": "TopDownHouse_FloorsAndWalls.png",
+      "imageheight": 144,
+      "imagewidth": 288,
+      "margin": 0,
+      "name": "TopDownHouse_FloorsAndWalls",
+      "spacing": 0,
+      "tilecount": 36,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 280,
+      "image": "ladder.png",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "ladder",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 284,
+      "image": "DOOR_1C.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "DOOR_1C",
+      "properties": [
+        {
+          "name": "collides",
+          "type": "bool",
+          "value": true
+        }
+      ],
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tiles": [
+        {
+          "id": 0,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "properties": [
+            {
+              "name": "collides",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 288,
+      "image": "CRATE_2C.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "CRATE_2C",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 2,
+      "firstgid": 292,
+      "image": "WARN_1A.PNG",
+      "imageheight": 64,
+      "imagewidth": 64,
+      "margin": 0,
+      "name": "WARN_1A",
+      "spacing": 0,
+      "tilecount": 4,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 1,
+      "firstgid": 296,
+      "image": "coins.png",
+      "imageheight": 32,
+      "imagewidth": 32,
+      "margin": 0,
+      "name": "coins",
+      "spacing": 0,
+      "tilecount": 1,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 1,
+      "firstgid": 297,
+      "image": "paper.png",
+      "imageheight": 32,
+      "imagewidth": 32,
+      "margin": 0,
+      "name": "paper",
+      "spacing": 0,
+      "tilecount": 1,
+      "tileheight": 32,
+      "tilewidth": 32
+    },
+    {
+      "columns": 1,
+      "firstgid": 298,
+      "image": "butin.png",
+      "imageheight": 32,
+      "imagewidth": 32,
+      "margin": 0,
+      "name": "butin",
+      "spacing": 0,
+      "tilecount": 1,
+      "tileheight": 32,
+      "tilewidth": 32
+    }
+  ],
+  "tilewidth": 32,
+  "type": "map",
+  "version": "1.10",
+  "width": 40
+}
