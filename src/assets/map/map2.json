@@ -145,15 +145,16 @@
          "name":"startingBlock",
          "objects":[
                 {
-                 "height":70,
-                 "id":1,
+                 "height":0,
+                 "id":12,
                  "name":"startingPoint",
+                 "point":true,
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":64,
-                 "x":1472,
-                 "y":1144
+                 "width":0,
+                 "x":1500,
+                 "y":1202
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -264,7 +265,7 @@
          "y":0
         }],
  "nextlayerid":9,
- "nextobjectid":12,
+ "nextobjectid":13,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
