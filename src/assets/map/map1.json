@@ -129,32 +129,15 @@
                  "y":414
                 }, 
                 {
-                 "height":213,
-                 "id":98,
+                 "height":191,
+                 "id":100,
                  "name":"ladder",
-                 "properties":[
-                        {
-                         "name":"ladder",
-                         "type":"bool",
-                         "value":true
-                        }],
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":42,
-                 "x":1225,
-                 "y":741
-                }, 
-                {
-                 "height":0,
-                 "id":99,
-                 "name":"",
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":1072,
-                 "y":1712
+                 "width":58,
+                 "x":1219,
+                 "y":737
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -189,7 +172,7 @@
          "y":0
         }],
  "nextlayerid":9,
- "nextobjectid":100,
+ "nextobjectid":101,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.11.2",
