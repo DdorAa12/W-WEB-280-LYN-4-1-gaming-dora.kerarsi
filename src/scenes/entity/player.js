@@ -30,6 +30,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
             repeat: -1
         });
 
+        this.stairCooldown = false;
+
         this.y += 15
     }
 
@@ -88,27 +90,32 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     handleStairs(layers) {
-        const stair = this.checkStairs()
-        
-        if (stair) {
+        if (this.stairCooldown) return; // Si cooldown actif, on sort
 
-            console.log(stair.properties)
+        const stairInFront = this.checkStairs();
+        if (!stairInFront) return; // Si pas d'escalier, on sort
 
-            if (stair.properties.exit) {
-                const hasExit = this.stairs.find(stair => {
-                    console.log(stair.id, stair.properties.exit)
-                    return stair.id == stair.properties.exit
-                });
-
-                if (hasExit) {
-                    if (this.cursors.up.isDown) {
-                        this.x = hasExit.rect.centerX
-                        this.y = hasExit.rect.centerY
-                    };
+        // Fonction pour gérer la téléportation
+        const tryTeleport = (directionKey, exitProperty) => {
+            if (stairInFront.properties[exitProperty] && this.cursors[directionKey].isDown) {
+                const targetStair = this.stairs.find(stair => stair.properties.id == stairInFront.properties[exitProperty]);
+                if (targetStair) {
+                    this.x = targetStair.rect.centerX;
+                    this.y = targetStair.rect.centerY;
+                    this.stairCooldown = true;
+                    this.scene.time.delayedCall(500, () => {
+                        this.stairCooldown = false;
+                    });
+                    return true; // Téléportation effectuée
                 }
             }
-        }
+            return false;
+        };
+
+        // Essaye de téléporter vers le haut ou vers le bas
+        tryTeleport('up', 'exit') || tryTeleport('down', 'enter');
     }
+
 
     update(layers) {
         this.setVelocity(0);

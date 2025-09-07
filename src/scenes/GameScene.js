@@ -28,39 +28,61 @@ export default class GameScene extends Phaser.Scene {
             }
         });
 
+
         this.ladders = [];
+        this.stairs = [];
         const stairsLayer = map.getObjectLayer("stairs");
-        stairsLayer.objects.forEach(obj => {
-            if (obj.name == 'ladder') {
-                const rect = new Phaser.Geom.Rectangle(
-                    obj.x,
-                    obj.y,
-                    obj.width,
-                    obj.height
-                );
-                this.ladders.push(rect);
-            }
-        });
+        if (stairsLayer) {
+            stairsLayer.objects.forEach(obj => {
+                if (obj.name === 'ladder') {
+                    const rect = new Phaser.Geom.Rectangle(obj.x, obj.y, obj.width, obj.height);
+                    this.ladders.push(rect);
+                } else {
+                    const rect = new Phaser.Geom.Rectangle(
+                        obj.x,
+                        obj.y,
+                        obj.width,
+                        obj.height
+                    );
+
+                    if (obj.properties) {
+                        const properties = {};
+                        obj.properties.forEach(prop => {
+                            properties[prop.name] = prop.value;
+                        });
+
+                        this.stairs.push({
+                            rect: rect,
+                            properties: properties
+                        });
+                    }
+                }
+            });
+        }
+        
 
         this.gamePlay = [];
         const gP = map.getObjectLayer("gamePlay");
+        gP.objects.forEach(obj => {
+            if (obj.type === "coin") {
+                const rect = new Phaser.Geom.Rectangle(obj.x, obj.y - obj.height, obj.width, obj.height);
+                const coin = this.add.image(obj.x, obj.y, "coins"); 
+                coin.setOrigin(0, 1);
 
-    gP.objects.forEach(obj => {
-        if (obj.type === "coin") {
-            console.log("🪙 Coin trouvé:", obj);
+                this.gamePlay.push({
+                    coin,
+                    rect
+                });
+            }
+        });
 
-            // Créer un sprite à la position de l'objet
-            const coin = this.add.image(obj.x, obj.y, "coins"); 
-            coin.setOrigin(0, 1); // Tiled = top-left, Phaser = center → on ajuste
-
-            this.gamePlay.push(coin);
-        }
-    });
 
         if (this.physics.world.drawDebug) {
             const graphics = this.add.graphics();
             graphics.lineStyle(2, 0xff0000);
             this.ladders.forEach(rect => graphics.strokeRectShape(rect));
+            this.stairs.forEach(stair => graphics.strokeRectShape(stair.rect));
+            this.gamePlay.forEach(coin => graphics.strokeRectShape(coin.rect));
         }
 
         const startingLayer = this.mapJson.layers.find(l => l.name === "startingBlock");
@@ -76,7 +98,7 @@ export default class GameScene extends Phaser.Scene {
         const startX = startingLayer.parallaxx;
         const startY = startingLayer.parallaxy;
 
-        this.player = new Player(this, startX, startY, this.ladders);
+        this.player = new Player(this, startX, startY, this.ladders, this.stairs);
         this.physics.add.collider(this.player, this.layers['bg']);
 
         // Coins
