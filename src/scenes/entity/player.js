@@ -39,6 +39,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         console.log(playerRect)
         
         return this.ladders.find(ladder => Phaser.Geom.Rectangle.Overlaps(playerRect, ladder)) || null;
+        console.log(ladder)
     }
 
     handleLadder(layers) {
