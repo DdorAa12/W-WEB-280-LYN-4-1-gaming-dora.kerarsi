@@ -61,7 +61,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         const ladderBottom = this.checkLadderInBottom();
 
         const bgLayer = layers["bg"];
-        const tileBelow = bgLayer.getTileAtWorldXY(this.x, this.y + this.body.height / 2, true);
+        const tileBelow = bgLayer?.getTileAtWorldXY(this.x, this.y + this.body.height / 2, true);
         const solidBelow = tileBelow && tileBelow.properties.collides;
 
         if (ladderBottom) {

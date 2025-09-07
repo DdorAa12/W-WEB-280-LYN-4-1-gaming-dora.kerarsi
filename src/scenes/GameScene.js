@@ -61,14 +61,15 @@ export default class GameScene extends Phaser.Scene {
         }
         
         const startingLayer = this.mapJson.layers.find(l => l.name === "startingBlock");
-        this.player = new Player(this, startingLayer.parallaxx, startingLayer.parallaxy, this.ladders, this.stairs);
+        this.player = new Player(this, startingLayer?.parallaxx || 0, startingLayer?.parallaxy || 0, this.ladders, this.stairs);
         this.physics.add.collider(this.player, this.layers['bg']);
 
         this.coins = this.physics.add.group();
         this.butins = this.physics.add.group();
         this.papers = this.physics.add.group();
+        this.doors = [];
         const gP = map.getObjectLayer("gamePlay");
-        gP.objects.forEach(obj => {
+        gP?.objects.forEach(obj => {
             if (obj.type === "coin") {
                 const coin = this.physics.add.image(obj.x, obj.y, "coins");
                 coin.setOrigin(0, 1);
@@ -78,25 +79,53 @@ export default class GameScene extends Phaser.Scene {
                 this.physics.add.overlap(this.player, coin, (player, coin) => {
                     coin.destroy();
                 });
-            }else if(obj.name === "butin"){
+            } else if(obj.name === "butin"){
                 const butin = this.add.image(obj.x, obj.y, "butin"); 
                 butin.setOrigin(0, 1);
-                
+
                 this.butins.add(butin);
 
                 this.physics.add.overlap(this.player, butin, (player, butin) => {
                     butin.destroy();
                 });
-            }else if (obj.type === "paper") {
+            } else if (obj.type === "paper") {
                 const paper = this.add.image(obj.x, obj.y, "paper"); 
                 paper.setOrigin(0, 1);
                 
                 this.papers.add(paper)
 
                 this.physics.add.overlap(this.player, paper, (player, butin) => {
-                    
+
+                });
+            } else if (obj.name === "door") {
+                const door = this.physics.add.sprite(
+                    obj.x + obj.width / 2,
+                    obj.y + obj.height / 2,
+                    null
+                );
+                door.setSize(obj.width, obj.height);
+                door.setOrigin(0.5, 0.5);
+                door.setVisible(false);
+                door.setImmovable(true);
+                door.body.setAllowGravity(false);
+                door.locked = true;
+
+                this.doors = this.doors || [];
+                this.doors.push(door);
+
+                this.physics.add.collider(this.player, door, () => {
+                    if (door.locked) {
+                        console.log("La porte est verrouillée !");
+                        if (this.player.cursors.up.isDown) {
+                            console.log('Déverrouillage de la porte !');
+                            door.locked = false;
+                            door.body.checkCollision.none = true;
+                        }
+                    }
                 });
             }
+
+
         });
 
         // Guards

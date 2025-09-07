@@ -1,10 +1,10 @@
 import GameScene from "../GameScene.js";
-import mapJson1 from "../../assets/map/map1.json";
+import mapJson1 from "../../assets/map/test.json";
 import DialogueManager from "../DialogueManager.js";
 
 export default class Map_2 extends GameScene {
     constructor() {
-        super("Map_2", "map1", mapJson1);
+        super("Map_2", "test", mapJson1);
         
         this.coinsData = [
             { x: 200, y: 150 }
