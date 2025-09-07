@@ -27,12 +27,34 @@ export default class GameScene extends Phaser.Scene {
             }
         });
 
+        this.ladders = [];
+        const stairsLayer = map.getObjectLayer("stairs");
+        stairsLayer.objects.forEach(obj => {
+            if (obj.name == 'ladder') {
+                const rect = new Phaser.Geom.Rectangle(
+                    obj.x,
+                    obj.y - obj.height, // coordonnée Tiled = bas
+                    obj.width,
+                    obj.height
+                );
+                this.ladders.push(rect);
+            }
+        });
+
+        const startingLayer = this.mapJson.layers.find(l => l.name === "startingBlock");
+
         // Player spawn
+        /*
         const startingLayer = map.getObjectLayer("startingBlock");
         const startingObj = startingLayer.objects.find(o => o.name === "starting");
         const startX = startingObj.x + startingObj.width/2 - (startingLayer.offsetx || 0);
         const startY = startingObj.y - startingObj.height/2 - (startingLayer.offsety || 0);
-        this.player = new Player(this, startX, startY);
+        */
+
+        const startX = startingLayer.parallaxx;
+        const startY = startingLayer.parallaxy;
+
+        this.player = new Player(this, startX, startY, this.ladders);
         this.physics.add.collider(this.player, this.layers['bg']);
 
         // Coins
