@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 
 import mapJson from "../assets/map/map1.json";
+import mapTest from "../assets/map/test.json";
 
 import player_static from "../assets/bob_static.png";
 import player_left1 from "../assets/left_0_v2.png";
@@ -29,6 +30,7 @@ export default class GameScene extends Phaser.Scene {
     }
 
     preload() {
+        this.load.tilemapTiledJSON("test", mapTest);
         this.load.tilemapTiledJSON("map1", mapJson);
 
         const context = require.context("../assets/map", false, /\.(png|PNG|jpe?g|gif)$/);
