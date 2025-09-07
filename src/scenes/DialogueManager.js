@@ -10,9 +10,6 @@ export default class DialogueManager {
         this.offsetY = -120;
     }
 
-    /**
-     * Ajoute un dialogue à la queue
-     */
     show(text, target, duration = 3000) {
         this.queue.push({ text, target, duration });
         if (!this.isShowing) {
@@ -20,9 +17,6 @@ export default class DialogueManager {
         }
     }
 
-    /**
-     * Affiche le prochain dialogue
-     */
     _next() {
         if (this.queue.length === 0) {
             this.isShowing = false;
@@ -54,13 +48,10 @@ export default class DialogueManager {
 
         this.scene.time.delayedCall(duration, () => {
             this.hide();
-            this._next(); // passe au suivant
+            this._next();
         });
     }
 
-    /**
-     * Détruit la bulle active
-     */
     hide() {
         if (this.container) {
             this.container.destroy();
@@ -69,9 +60,6 @@ export default class DialogueManager {
         this.followTarget = null;
     }
 
-    /**
-     * Update la position de la bulle (si attachée à une entité)
-     */
     update() {
         if (this.container && this.followTarget) {
             this.container.x = this.followTarget.x + this.offsetX;

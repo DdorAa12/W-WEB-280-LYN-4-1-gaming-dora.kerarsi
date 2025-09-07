@@ -18,14 +18,17 @@ const config = {
             fps: 60, 
             timeScale: 1, 
             gravity: { y: 0 },
-            debug: true
+            debug: false
         }
     },
     fps: {
         target: 60,
         forceSetTimeOut: true
     },
-    scene: [BootScene, MenuScene, LevelSelectScene, GameScene, Map_1, Map_2]
+    scene: [BootScene, MenuScene, LevelSelectScene, GameScene, Map_1, Map_2],
+    dom: {
+        createContainer: true
+    }
 };
 
 const game = new Phaser.Game(config);

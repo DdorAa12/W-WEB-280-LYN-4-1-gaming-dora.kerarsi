@@ -1,10 +1,10 @@
 import GameScene from "../GameScene.js";
-import mapJson1 from "../../assets/map/test.json";
+import mapJson1 from "../../assets/map/map2.json";
 import DialogueManager from "../DialogueManager.js";
 
 export default class Map_2 extends GameScene {
     constructor() {
-        super("Map_2", "test", mapJson1);
+        super("Map_2", "map2", mapJson1);
         
         this.coinsData = [
             { x: 200, y: 150 }
@@ -31,5 +31,9 @@ export default class Map_2 extends GameScene {
         this.dialogue.show("👋 Bienvenue cambrioleur V2 !", this.player, 3000);
         this.dialogue.show("Ton objectif : voler le butin 💰", this.player, 4000);
         this.dialogue.show("… et t'échapper par la sortie 🚪", this.player, 3000);
+
+        
+        this.cameras.main.setZoom(.8);
+        this.cameras.main.centerOn(map.widthInPixels / 2, map.heightInPixels / 2);
     }
 }

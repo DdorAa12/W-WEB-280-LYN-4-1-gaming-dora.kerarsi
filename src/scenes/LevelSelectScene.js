@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import Map_1 from "./maps/Map_1.js";
-import Map_2 from "./maps/Map_2.js"; // si tu as d'autres maps
+import Map_2 from "./maps/Map_2.js";
 import Map_3 from "./maps/Map_1.js";
 
 export default class LevelSelectScene extends Phaser.Scene {
@@ -26,7 +26,6 @@ export default class LevelSelectScene extends Phaser.Scene {
                 .setOrigin(0.5)
                 .setInteractive({ useHandCursor: true })
                 .on("pointerdown", () => {
-                    // Lancer directement la scène de la map
                     this.scene.start(SceneClass.name);
                 });
         });

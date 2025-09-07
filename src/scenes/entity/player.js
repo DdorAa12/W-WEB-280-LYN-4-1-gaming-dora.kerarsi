@@ -15,7 +15,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         this.ladders = ladders;
         this.stairs = stairs;
 
-        // Animations
         scene.anims.create({ key: "idle", frames: [{ key: "player_static" }], frameRate: 1 });
         scene.anims.create({
             key: "walk_left",
@@ -35,7 +34,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         this.y += 15
     }
 
-    // Détecte si le joueur est sur une échelle
     checkLadder() {
         const playerRect = this.getBounds();
         return this.ladders.find(ladder => Phaser.Geom.Rectangle.Overlaps(playerRect, ladder)) || null;
@@ -55,7 +53,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
 
-    // Gestion de l’échelle
     handleLadder(layers) {
         const ladder = this.checkLadder();
         const ladderBottom = this.checkLadderInBottom();
@@ -81,7 +78,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
             return true
         }
 
-        return false; // Déplacement horizontal normal
+        return false;
     }
 
     checkStairs() {
@@ -90,12 +87,11 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     handleStairs(layers) {
-        if (this.stairCooldown) return; // Si cooldown actif, on sort
+        if (this.stairCooldown) return;
 
         const stairInFront = this.checkStairs();
-        if (!stairInFront) return; // Si pas d'escalier, on sort
-
-        // Fonction pour gérer la téléportation
+        if (!stairInFront) return;
+        
         const tryTeleport = (directionKey, exitProperty) => {
             if (stairInFront.properties[exitProperty] && this.cursors[directionKey].isDown) {
                 const targetStair = this.stairs.find(stair => stair.properties.id == stairInFront.properties[exitProperty]);
@@ -106,13 +102,12 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
                     this.scene.time.delayedCall(500, () => {
                         this.stairCooldown = false;
                     });
-                    return true; // Téléportation effectuée
+                    return true;
                 }
             }
             return false;
         };
 
-        // Essaye de téléporter vers le haut ou vers le bas
         tryTeleport('up', 'exit') || tryTeleport('down', 'enter');
     }
 
@@ -124,7 +119,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
         const onLadder = this.handleLadder(layers);
 
-        // Déplacement horizontal uniquement si pas sur échelle
         if (!onLadder) {
             if (this.cursors.left.isDown) {
                 this.setVelocityX(-150);

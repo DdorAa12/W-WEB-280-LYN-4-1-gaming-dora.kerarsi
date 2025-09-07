@@ -1,15 +1,6 @@
-// CameraEntity.js
 import Phaser from "phaser";
 
 export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
-    /**
-     * scene : scène actuelle
-     * x, y : position initiale
-     * texture : image de la caméra
-     * switchTime : temps avant de changer de direction (en secondes)
-     * visionWidth : largeur du cône de vision
-     * visionHeight : hauteur du cône de vision
-     */
     constructor(scene, x, y, texture, switchTime = 2, visionWidth = 150, visionHeight = 50) {
         super(scene, x, y, texture);
 
@@ -18,7 +9,7 @@ export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
         this.setImmovable(true);
         this.setScale(1.5);
 
-        this.direction = 1; // 1 = regarde à droite, -1 = regarde à gauche
+        this.direction = 1;
         this.switchTime = switchTime;
         this.timer = 0;
 
@@ -33,7 +24,6 @@ export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
     preUpdate(time, delta) {
         super.preUpdate(time, delta);
 
-        // Switch gauche/droite
         this.timer += delta / 1000;
         if (this.timer >= this.switchTime) {
             this.direction *= -1;
@@ -46,7 +36,6 @@ export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
             }
         }
 
-        // Détection joueur
         const player = this.scene.player;
         let visionStart = this.direction === 1 ? this.x : this.x - this.visionWidth;
         let visionEnd = this.direction === 1 ? this.x + this.visionWidth : this.x;
@@ -103,7 +92,6 @@ export default class CameraEntity extends Phaser.Physics.Arcade.Sprite {
         }
     }
 
-    // Permet de changer dynamiquement la largeur et la hauteur du cône
     setVisionSize(width, height) {
         this.visionWidth = width;
         this.visionHeight = height;
