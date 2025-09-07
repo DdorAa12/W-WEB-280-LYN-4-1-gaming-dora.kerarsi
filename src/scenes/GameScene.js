@@ -23,6 +23,7 @@ export default class GameScene extends Phaser.Scene {
                 const layer = map.createLayer(layerData.name, tilesets, 0, 0);
                 layer.setCollisionByProperty({ collides: true });
                 this.layers[layerData.name] = layer;
+                console.log("Layer added:", layer);
             }
         });
 
@@ -42,19 +43,26 @@ export default class GameScene extends Phaser.Scene {
                         obj.height
                     );
 
-                    if (obj.properties) {
-                        const properties = {};
-                        obj.properties.forEach(prop => {
-                            properties[prop.name] = prop.value;
-                        });
+  });
+        this.gamePlay = [];
+        const gP = map.getObjectLayer("gamePlay");
 
-                        this.stairs.push({
-                            rect: rect,
-                            properties: properties
-                        });
-                    }
-                }
-            });
+        gP.objects.forEach(obj => {
+            if (obj.type === "coin") {
+                console.log("🪙 Coin trouvé:", obj);
+
+                // Créer un sprite à la position de l'objet
+                const coin = this.add.image(obj.x, obj.y, "coins"); 
+                coin.setOrigin(0, 1); // Tiled = top-left, Phaser = center → on ajuste
+
+                this.gamePlay.push(coin);
+            }
+        });
+
+        if (this.physics.world.drawDebug) {
+            const graphics = this.add.graphics();
+            graphics.lineStyle(2, 0xff0000);
+            this.ladders.forEach(rect => graphics.strokeRectShape(rect));
         }
 
         const startingLayer = this.mapJson.layers.find(l => l.name === "startingBlock");
