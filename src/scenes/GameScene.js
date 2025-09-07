@@ -22,45 +22,44 @@ export default class GameScene extends Phaser.Scene {
             if (layerData.type === "tilelayer") {
                 const layer = map.createLayer(layerData.name, tilesets, 0, 0);
                 layer.setCollisionByProperty({ collides: true });
-                layer.setCollisionByProperty({ exit: 2 });
                 this.layers[layerData.name] = layer;
             }
         });
 
         this.ladders = [];
+        this.stairs = [];
         const stairsLayer = map.getObjectLayer("stairs");
-        stairsLayer.objects.forEach(obj => {
-            if (obj.name == 'ladder') {
-                const rect = new Phaser.Geom.Rectangle(
-                    obj.x,
-                    obj.y,
-                    obj.width,
-                    obj.height
-                );
-                this.ladders.push(rect);
-            }
-        });
+        if (stairsLayer) {
+            stairsLayer.objects.forEach(obj => {
+                if (obj.name === 'ladder') {
+                    const rect = new Phaser.Geom.Rectangle(obj.x, obj.y, obj.width, obj.height);
+                    this.ladders.push(rect);
+                } else {
+                    const rect = new Phaser.Geom.Rectangle(
+                        obj.x,
+                        obj.y,
+                        obj.width,
+                        obj.height
+                    );
 
-        if (this.physics.world.drawDebug) {
-            const graphics = this.add.graphics();
-            graphics.lineStyle(2, 0xff0000);
-            this.ladders.forEach(rect => graphics.strokeRectShape(rect));
+                    if (obj.properties) {
+                        const properties = {};
+                        obj.properties.forEach(prop => {
+                            properties[prop.name] = prop.value;
+                        });
+
+                        this.stairs.push({
+                            rect: rect,
+                            properties: properties
+                        });
+                    }
+                }
+            });
         }
 
         const startingLayer = this.mapJson.layers.find(l => l.name === "startingBlock");
 
-        // Player spawn
-        /*
-        const startingLayer = map.getObjectLayer("startingBlock");
-        const startingObj = startingLayer.objects.find(o => o.name === "starting");
-        const startX = startingObj.x + startingObj.width/2 - (startingLayer.offsetx || 0);
-        const startY = startingObj.y - startingObj.height/2 - (startingLayer.offsety || 0);
-        */
-
-        const startX = startingLayer.parallaxx;
-        const startY = startingLayer.parallaxy;
-
-        this.player = new Player(this, startX, startY, this.ladders);
+        this.player = new Player(this, startingLayer.parallaxx, startingLayer.parallaxy, this.ladders, this.stairs);
         this.physics.add.collider(this.player, this.layers['bg']);
 
         // Coins
@@ -87,6 +86,13 @@ export default class GameScene extends Phaser.Scene {
         this.cameras.main.startFollow(this.player, true, 0.1, 0.1);
         this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
         
+        if (this.physics.world.drawDebug) {
+            const graphics = this.add.graphics();
+            graphics.lineStyle(2, 0xff0000);
+            this.ladders.forEach(rect => graphics.strokeRectShape(rect));
+            this.stairs.forEach(stair => graphics.strokeRectShape(stair.rect));
+        }
+
         this.initLevel(map, tilesets);
     }
 
@@ -95,7 +101,7 @@ export default class GameScene extends Phaser.Scene {
         this.guards.getChildren().forEach(g => g.update());
         this.camerasGroup.getChildren().forEach(cam => {
             cam.preUpdate(time, delta);
-            cam.drawDebug(this.debugGraphics);
+            if (this.debugGraphics) cam.drawDebug(this.debugGraphics);
         });
         
         this.dialogue.update();

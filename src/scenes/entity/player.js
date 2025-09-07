@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 
 export default class Player extends Phaser.Physics.Arcade.Sprite {
-    constructor(scene, x, y, ladders = []) {
+    constructor(scene, x, y, ladders = [], stairs = []) {
         super(scene, x, y, "player_static");
         scene.add.existing(this);
         scene.physics.add.existing(this);
@@ -13,6 +13,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
         this.cursors = scene.input.keyboard.createCursorKeys();
         this.ladders = ladders;
+        this.stairs = stairs;
 
         // Animations
         scene.anims.create({ key: "idle", frames: [{ key: "player_static" }], frameRate: 1 });
@@ -36,7 +37,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     checkLadder() {
         const playerRect = this.getBounds();
         return this.ladders.find(ladder => Phaser.Geom.Rectangle.Overlaps(playerRect, ladder)) || null;
-        console.log(ladder)
     }
 
     checkLadderInBottom(margin = 5) {
@@ -82,8 +82,38 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
         return false; // Déplacement horizontal normal
     }
 
+    checkStairs() {
+        const playerRect = this.getBounds();
+        return this.stairs.find(stair => Phaser.Geom.Rectangle.Overlaps(playerRect, stair.rect)) || null;
+    }
+
+    handleStairs(layers) {
+        const stair = this.checkStairs()
+        
+        if (stair) {
+
+            console.log(stair.properties)
+
+            if (stair.properties.exit) {
+                const hasExit = this.stairs.find(stair => {
+                    console.log(stair.id, stair.properties.exit)
+                    return stair.id == stair.properties.exit
+                });
+
+                if (hasExit) {
+                    if (this.cursors.up.isDown) {
+                        this.x = hasExit.rect.centerX
+                        this.y = hasExit.rect.centerY
+                    };
+                }
+            }
+        }
+    }
+
     update(layers) {
         this.setVelocity(0);
+
+        this.handleStairs(layers)
 
         const onLadder = this.handleLadder(layers);
 

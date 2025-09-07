@@ -14,6 +14,8 @@ import cameraLeftRed from "../assets/camera_left_red.png";
 import cameraRight from "../assets/camera_right.png";
 import cameraRightRed from "../assets/camera_right_red.png";
 
+import coins from "../assets/coins.png"
+
 /*
 import cameraImg from "../assets/camera.png";
 import coinImg from "../assets/coin.png";
@@ -32,12 +34,9 @@ export default class GameScene extends Phaser.Scene {
         const context = require.context("../assets/map", false, /\.(png|PNG|jpe?g|gif)$/);
 
         context.keys().forEach((key) => {
-            const fileName = key.replace("./", ""); // ex: "interiors.png"
-            const assetKey = fileName.split(".")[0]; // ex: "interiors"
-
-            console.log(assetKey, context(key));
-
-            this.load.image(assetKey, context(key)); // context(key) = chemin Webpack
+            const fileName = key.replace("./", "");
+            const assetKey = fileName.split(".")[0];
+            this.load.image(assetKey, context(key));
         });
 
         this.load.image("player_static", player_static);
@@ -53,7 +52,7 @@ export default class GameScene extends Phaser.Scene {
         this.load.image("camera_left_red", cameraLeftRed);
         this.load.image("camera_right_red", cameraRightRed);
 
-        this.load.image("coin", player_static);
+        this.load.image("coin", coins);
         this.load.image("tiles", player_static);
         this.load.image("button", player_static);
 

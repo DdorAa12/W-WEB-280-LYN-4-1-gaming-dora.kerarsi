@@ -5,10 +5,11 @@ import DialogueManager from "../DialogueManager.js";
 export default class Map_1 extends GameScene {
     constructor() {
         super("Map_1", "map1", mapJson1);
-        
+
         this.coinsData = [
             { x: 200, y: 150 },
-            { x: 300, y: 250 }
+            { x: 300, y: 250 },
+            { x: 800, y: 500 },
         ];
 
         this.guardsData = [
