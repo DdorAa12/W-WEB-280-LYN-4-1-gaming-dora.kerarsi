@@ -63,28 +63,32 @@ export default class GameScene extends Phaser.Scene {
 
         this.gamePlay = [];
         const gP = map.getObjectLayer("gamePlay");
-        gP.objects.forEach(obj => {
-            if (obj.type === "coin") {
-                const rect = new Phaser.Geom.Rectangle(obj.x, obj.y - obj.height, obj.width, obj.height);
-                const coin = this.add.image(obj.x, obj.y, "coins"); 
-                coin.setOrigin(0, 1);
+       gP.objects.forEach(obj => {
+    if (obj.type === "coin") {
+        const rect = new Phaser.Geom.Rectangle(obj.x, obj.y - obj.height, obj.width, obj.height);
+        const coin = this.add.image(obj.x, obj.y, "coins"); 
+        coin.setOrigin(0, 1);
 
-                this.gamePlay.push({
-                    coin,
-                    rect
-                });
-            }else if(obj.name === "butin"){
-                const rect = new Phaser.Geom.Rectangle(obj.x, obj.y - obj.height, obj.width, obj.height);
-                console.log("butin trouvé:", obj);
-                // Créer un sprite à la position de l'objet
-                const butin = this.add.image(obj.x, obj.y, "butin"); 
-                butin.setOrigin(0, 1);
-                this.gamePlay.push({
-                    butin,
-                    rect
-                });
+        this.gamePlay.push({ coin, rect });
 
-            }
+    } else if (obj.name === "butin") {
+        const rect = new Phaser.Geom.Rectangle(obj.x, obj.y - obj.height, obj.width, obj.height);
+        console.log("💰 Butin trouvé:", obj);
+
+        const butin = this.add.image(obj.x, obj.y, "butin"); 
+        butin.setOrigin(0, 1);
+
+        this.gamePlay.push({ butin, rect });
+
+    } else if (obj.type === "paper") {
+        const rect = new Phaser.Geom.Rectangle(obj.x, obj.y - obj.height, obj.width, obj.height);
+        console.log("📜 Paper trouvé:", obj);
+
+        const paper = this.add.image(obj.x, obj.y, "paper"); 
+        paper.setOrigin(0, 1);
+
+        this.gamePlay.push({ paper, rect });
+        }
         });
 
 
