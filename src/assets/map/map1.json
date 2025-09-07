@@ -1,12 +1,4 @@
 { "compressionlevel":-1,
- "editorsettings":
-    {
-     "export":
-        {
-         "format":"json",
-         "target":"map1.json"
-        }
-    },
  "height":30,
  "infinite":false,
  "layers":[
@@ -197,15 +189,16 @@
          "name":"startingBlock",
          "objects":[
                 {
-                 "height":69.8976109214709,
-                 "id":111,
-                 "name":"starting",
+                 "height":0,
+                 "id":192,
+                 "name":"startingPoint",
+                 "point":true,
                  "rotation":0,
                  "type":"",
                  "visible":true,
-                 "width":52.4232081911177,
-                 "x":278384.418226454,
-                 "y":492199.096916352
+                 "width":0,
+                 "x":954286.521334052,
+                 "y":492274.512759715
                 }],
          "offsetx":142.666666666667,
          "offsety":1.33333333333326,
@@ -749,13 +742,13 @@
          "x":0,
          "y":0
         }],
-       "nextlayerid":18,
-       "nextobjectid":192,
-       "orientation":"orthogonal",
-       "renderorder":"right-down",
-       "tiledversion":"1.11.2",
-       "tileheight":32,
-       "tilesets":[
+ "nextlayerid":18,
+ "nextobjectid":193,
+ "orientation":"orthogonal",
+ "renderorder":"right-down",
+ "tiledversion":"1.11.2",
+ "tileheight":32,
+ "tilesets":[
         {
          "columns":12,
          "firstgid":1,
