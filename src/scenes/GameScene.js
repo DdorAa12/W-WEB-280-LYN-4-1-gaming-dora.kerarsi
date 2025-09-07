@@ -73,6 +73,17 @@ export default class GameScene extends Phaser.Scene {
                     coin,
                     rect
                 });
+            }else if(obj.name === "butin"){
+                const rect = new Phaser.Geom.Rectangle(obj.x, obj.y - obj.height, obj.width, obj.height);
+                console.log("butin trouvé:", obj);
+                // Créer un sprite à la position de l'objet
+                const butin = this.add.image(obj.x, obj.y, "butin"); 
+                butin.setOrigin(0, 1);
+                this.gamePlay.push({
+                    butin,
+                    rect
+                });
+
             }
         });
 
