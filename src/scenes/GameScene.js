@@ -46,9 +46,10 @@ export default class GameScene extends Phaser.Scene {
         }
 
         const startingLayer = this.mapJson.layers.find(l => l.name === "startingBlock");
+        const startPointObj = startingLayer?.objects.find(o => o.name === "startingPoint");
         this.spawnPoint = {
-            x: startingLayer?.parallaxx || 0,
-            y: startingLayer?.parallaxy || 0
+            x: startPointObj?.x || 0,
+            y: startPointObj?.y || 0
         };
         this.player = new Player(
             this,

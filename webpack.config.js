@@ -28,7 +28,7 @@ module.exports = {
     static: "./dist", // dossier à servir
     open: true,       // ouvre le navigateur auto
     hot: true,        // hot reload
-    port: 8080,       // port localhost
+    port: 8082,       // port localhost
   },
   plugins: [
     new HtmlWebpackPlugin({
