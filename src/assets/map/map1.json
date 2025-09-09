@@ -185,33 +185,6 @@
         }, 
         {
          "draworder":"topdown",
-         "id":6,
-         "name":"startingBlock",
-         "objects":[
-                {
-                 "height":0,
-                 "id":192,
-                 "name":"startingPoint",
-                 "point":true,
-                 "rotation":0,
-                 "type":"",
-                 "visible":true,
-                 "width":0,
-                 "x":954286.521334052,
-                 "y":492274.512759715
-                }],
-         "offsetx":142.666666666667,
-         "offsety":1.33333333333326,
-         "opacity":1,
-         "parallaxx":1038.67,
-         "parallaxy":890.67,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
-         "draworder":"topdown",
          "id":11,
          "name":"gamePlay",
          "objects":[
@@ -741,12 +714,35 @@
          "visible":true,
          "x":0,
          "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":18,
+         "name":"startingBlock",
+         "objects":[
+                {
+                 "height":0,
+                 "id":195,
+                 "name":"startingPoint",
+                 "point":true,
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":964,
+                 "y":900
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
+         "x":0,
+         "y":0
         }],
- "nextlayerid":18,
- "nextobjectid":193,
+ "nextlayerid":20,
+ "nextobjectid":196,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.2",
+ "tiledversion":"1.11.1-99-gec89c545",
  "tileheight":32,
  "tilesets":[
         {
@@ -765,7 +761,7 @@
         {
          "columns":2,
          "firstgid":157,
-         "image":"..\/..\/..\/..\/..\/..\/Downloads\/SAMPLE\/BRICK_1A.PNG",
+         "image":"BRICK_1A.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -788,7 +784,7 @@
         {
          "columns":2,
          "firstgid":161,
-         "image":"..\/..\/..\/..\/..\/..\/Downloads\/SAMPLE\/TILE_2C.PNG",
+         "image":"TILE_2C.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -801,7 +797,7 @@
         {
          "columns":2,
          "firstgid":165,
-         "image":"..\/..\/..\/..\/..\/..\/Downloads\/SAMPLE\/BRICK_3B.PNG",
+         "image":"BRICK_3B.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -814,7 +810,7 @@
         {
          "columns":2,
          "firstgid":169,
-         "image":"..\/..\/..\/..\/..\/..\/Downloads\/SAMPLE\/BRICK_3D.PNG",
+         "image":"BRICK_3D.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -827,7 +823,7 @@
         {
          "columns":2,
          "firstgid":173,
-         "image":"..\/..\/..\/..\/..\/..\/Downloads\/SAMPLE\/BRICK_6D.PNG",
+         "image":"BRICK_6D.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -840,7 +836,7 @@
         {
          "columns":2,
          "firstgid":177,
-         "image":"..\/..\/..\/..\/..\/..\/Downloads\/SAMPLE\/WOOD_1C.PNG",
+         "image":"WOOD_1C.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -869,7 +865,7 @@
         {
          "columns":2,
          "firstgid":181,
-         "image":"..\/..\/..\/..\/..\/..\/Downloads\/SAMPLE\/PAPER_1F.PNG",
+         "image":"PAPER_1F.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
@@ -882,7 +878,7 @@
         {
          "columns":2,
          "firstgid":185,
-         "image":"..\/..\/..\/..\/..\/..\/Downloads\/SAMPLE\/PAPER_1E.PNG",
+         "image":"PAPER_1E.PNG",
          "imageheight":64,
          "imagewidth":64,
          "margin":0,
