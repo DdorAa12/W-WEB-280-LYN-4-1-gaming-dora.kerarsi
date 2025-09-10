@@ -43,7 +43,7 @@ export default class MenuScene extends Phaser.Scene {
                 .setInteractive({ useHandCursor: true });
 
             // Texte "Level"
-            const label = this.add.text(x, y, ` $Level ${level}`, {
+            const label = this.add.text(x, y, ` $ Level ${level}`, {
                 fontSize: "28px",
                 color: "#fff"
             }).setOrigin(0.5);
