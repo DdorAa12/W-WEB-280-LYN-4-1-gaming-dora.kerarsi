@@ -10,7 +10,7 @@ import Map_2 from './scenes/maps/Map_2.js';
 const config = {
     type: Phaser.AUTO,
     parent: "game-container",
-    width: window.innerWidth,
+    width: 1280,
     height: window.innerHeight,
     physics: { 
         default: "arcade",

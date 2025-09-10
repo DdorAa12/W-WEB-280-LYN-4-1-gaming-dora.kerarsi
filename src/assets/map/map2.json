@@ -76,6 +76,11 @@
                  "name":"stair3",
                  "properties":[
                         {
+                         "name":"enter",
+                         "type":"int",
+                         "value":1
+                        }, 
+                        {
                          "name":"exit",
                          "type":"int",
                          "value":4

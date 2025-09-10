@@ -3,26 +3,33 @@
   <head>
     <meta charset="utf-8" />
     <title>Test Phaser</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;              /* active flexbox */
+        justify-content: center;    /* centre horizontalement */
+        align-items: center;        /* centre verticalement */
+        background: #000;           /* optionnel : fond noir */
+        overflow: hidden;           /* enlève les scrollbars */
+      }
+
+      #game-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      canvas {
+        display: block;
+      }
+    </style>
   </head>
 
   <body>
     <div id="game-container"></div>
+    <script type="module" src="./main.js"></script>
   </body>
-  
-<style>
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-  }
-
-  #game-container {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-</style>
-
 </html>

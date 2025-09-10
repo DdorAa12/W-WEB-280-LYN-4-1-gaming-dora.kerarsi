@@ -21,7 +21,10 @@ export default class Map_2 extends GameScene {
         ];
 
         this.camerasData = [
-            { x: 400, y: 150, texture: "camera_left", speed: 1, visionWidth: 150, visionHeight: 50 }
+            { x: 400, y: 180, texture: "camera_left", speed: 5, visionWidth: 150, visionHeight: 100 },
+            { x: 900, y: 180, texture: "camera_left", speed: 8, visionWidth: 150, visionHeight: 100 },
+            { x: 450, y: 430, texture: "camera_left", speed: 8, visionWidth: 150, visionHeight: 100 },
+            { x: 450, y: 685, texture: "camera_left", speed: 5, visionWidth: 180, visionHeight: 100 },
         ];
     }
 
@@ -32,8 +35,6 @@ export default class Map_2 extends GameScene {
         this.dialogue.show("Ton objectif : voler le butin 💰", this.player, 4000);
         this.dialogue.show("… et t'échapper par la sortie 🚪", this.player, 3000);
 
-        
-        this.cameras.main.setZoom(.8);
-        this.cameras.main.centerOn(map.widthInPixels / 2, map.heightInPixels / 2);
+    
     }
 }
