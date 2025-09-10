@@ -236,7 +236,7 @@ export default class GameScene extends Phaser.Scene {
 
     gameOver() {
         alert("Game Over !");
-        this.scene.start("MenueScene");
+        this.scene.start("MenuScene");
     }
 
     gameWin() {
@@ -244,7 +244,7 @@ export default class GameScene extends Phaser.Scene {
             "Victoire ! Vous avez ramené le butin au spawn" +
             "\nVous avez récupéré : " + this.coinsInBag + " coins"
         );
-        this.scene.start("MenueScene");
+        this.scene.start("MenuScene");
         this.hasButin = false;
         this.coinsInBag = 0
     }
