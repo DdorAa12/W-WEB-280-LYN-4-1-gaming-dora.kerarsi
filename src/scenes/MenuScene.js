@@ -37,25 +37,39 @@ export default class MenuScene extends Phaser.Scene {
         Object.entries(levelScenes).forEach(([level, SceneClass], i) => {
             const x = startX + i * (cardWidth + spacing);
 
-            // Carte style billet
             const card = this.add.rectangle(x, y, cardWidth, cardHeight, 0x228B22) // vert foncé
                 .setStrokeStyle(4, 0x90EE90) // contour vert clair
                 .setOrigin(0.5)
                 .setInteractive({ useHandCursor: true });
 
             // Texte "Level"
-            this.add.text(x, y, ` $Level ${level}`, {
+            const label = this.add.text(x, y, ` $Level ${level}`, {
                 fontSize: "28px",
                 color: "#fff"
             }).setOrigin(0.5);
 
-            // Effets hover
-            card.on("pointerover", () => card.setFillStyle(0x32CD32)); // vert plus clair
-            card.on("pointerout", () => card.setFillStyle(0x228B22));
+            // Effet hover → agrandir
+            card.on("pointerover", () => {
+                this.tweens.add({
+                    targets: [card, label], // on agrandit la carte ET son texte
+                    scale: 1.1,
+                    duration: 150,
+                    ease: "Power2"
+                });
+            });
+
+            card.on("pointerout", () => {
+                this.tweens.add({
+                    targets: [card, label],
+                    scale: 1,
+                    duration: 150,
+                    ease: "Power2"
+                });
+            });
+
             card.on("pointerdown", () => {
                 this.scene.start(SceneClass.name);
             });
-
         });
     }
 }
