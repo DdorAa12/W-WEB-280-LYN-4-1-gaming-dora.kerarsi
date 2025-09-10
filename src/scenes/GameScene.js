@@ -60,6 +60,8 @@ export default class GameScene extends Phaser.Scene {
             this.stairs
         );
         this.physics.add.collider(this.player, this.layers["bg"]);
+        this.player.setDepth(10);
+
 
         this.coins = this.physics.add.group();
         this.butins = this.physics.add.group();
